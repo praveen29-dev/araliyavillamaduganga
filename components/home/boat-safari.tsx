@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AutoPlayVideo } from "@/components/auto-play-video";
 
 const highlights = [
   "Mangrove tunnels and quiet waterways",
@@ -6,6 +7,11 @@ const highlights = [
   "Birdlife and scenic Madu Ganga vistas",
   "Guided boat experiences for all ages",
 ];
+
+/** Hosted on Cloudflare R2 (bucket: araliya-villa-media). */
+const VIDEO_SRC =
+  process.env.NEXT_PUBLIC_BOAT_SAFARI_VIDEO_URL ??
+  "https://pub-117ee7ee28cd48388aa7a24f972f7ca9.r2.dev/boat-safari.mp4";
 
 export function BoatSafariSection() {
   return (
@@ -17,17 +23,10 @@ export function BoatSafariSection() {
 
       <div className="relative">
         <div className="relative h-[52vh] min-h-[22rem] w-full overflow-hidden md:h-[62vh]">
-          <video
+          <AutoPlayVideo
+            src={VIDEO_SRC}
             className="absolute inset-0 h-full w-full object-cover object-center"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-hidden
-          >
-            <source src="/images/Video%20Project%201.mp4" type="video/mp4" />
-          </video>
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-[#f3f5f4] via-[#f3f5f4]/15 to-black/25" />
           <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-6 pb-10 md:px-10">
             <p className="font-[family-name:var(--font-jost)] text-[11px] font-medium uppercase tracking-[0.32em] text-[#0f1c1a]/75">
