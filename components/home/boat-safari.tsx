@@ -26,8 +26,7 @@ export function BoatSafariSection() {
             preload="metadata"
             aria-hidden
           >
-            <source src="/images/IMG_1578.MOV" type="video/quicktime" />
-            <source src="/images/IMG_1578.MOV" type="video/mp4" />
+            <source src="/images/Video%20Project%201.mp4" type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-gradient-to-t from-[#f3f5f4] via-[#f3f5f4]/15 to-black/25" />
           <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-6 pb-10 md:px-10">

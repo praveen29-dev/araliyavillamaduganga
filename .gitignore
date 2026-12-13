@@ -44,3 +44,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# large media is hosted on Cloudflare R2
+/public/images/*.mp4
+/public/images/*.mov
+/public/images/*.MOV
