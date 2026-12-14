@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { HamburgerButton } from "@/components/hamburger-button";
 import { heroLeftLinks, heroRightLinks, navLinks } from "@/lib/nav";
 
 export function SiteNav() {
@@ -25,8 +26,15 @@ export function SiteNav() {
         setMenuOpen(false);
       }
     };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [menuOpen]);
 
   const linkClass = scrolled
@@ -79,24 +87,22 @@ export function SiteNav() {
           ))}
         </ul>
 
-        <button
-          type="button"
+        <HamburgerButton
+          open={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
-          className={`absolute right-6 font-[family-name:var(--font-jost)] text-[11px] uppercase tracking-[0.22em] transition xl:hidden ${
+          controls="mobile-menu"
+          className={`absolute right-0 top-1/2 -translate-y-1/2 xl:hidden ${
             scrolled
-              ? "top-4 text-[#0f1c1a]/80 hover:text-[#0f1c1a] md:top-5"
-              : "top-7 text-white/90 hover:text-white"
+              ? "text-[#0f1c1a] hover:bg-[#0f1c1a]/5"
+              : "text-white hover:bg-white/10"
           }`}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-        >
-          {menuOpen ? "Close" : "Menu"}
-        </button>
+        />
       </nav>
 
       {menuOpen && (
         <div
-          className={`absolute inset-x-6 top-full z-40 mt-3 rounded-sm border p-6 backdrop-blur-md xl:hidden ${
+          id="mobile-menu"
+          className={`absolute inset-x-4 top-full z-40 mt-3 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-sm border p-6 backdrop-blur-md md:inset-x-10 xl:hidden ${
             scrolled
               ? "border-[#0f1c1a]/10 bg-[#f7f7f5]/95"
               : "border-white/20 bg-black/80"

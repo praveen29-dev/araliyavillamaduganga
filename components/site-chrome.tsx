@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { AuthNavButton } from "@/components/auth-nav-button";
+import { HamburgerButton } from "@/components/hamburger-button";
 import { SiteFooter } from "@/components/site-footer";
 import { navLinks } from "@/lib/nav";
 
@@ -71,19 +72,19 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             <AuthNavButton />
           </nav>
 
-          <button
-            type="button"
+          <HamburgerButton
+            open={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
-            className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-700 lg:hidden"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? "Close" : "Menu"}
-          </button>
+            controls="site-mobile-menu"
+            className="-mr-2 text-zinc-800 hover:bg-zinc-100 lg:hidden"
+          />
         </div>
 
         {menuOpen && (
-          <nav className="border-t border-zinc-200 bg-white px-4 py-4 lg:hidden">
+          <nav
+            id="site-mobile-menu"
+            className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-zinc-200 bg-white px-4 py-4 lg:hidden"
+          >
             <ul className="flex flex-col gap-3">
               {navLinks.map((link) => (
                 <li key={link.href}>
