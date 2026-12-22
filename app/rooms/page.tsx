@@ -88,13 +88,6 @@ const gallerySlides = [
       "Thoughtful double AC rooms with attached bathrooms, made for unhurried nights in Balapitiya.",
   },
   {
-    src: "/images/hero-pool.jpg",
-    alt: "Garden pool at Araliya Villa",
-    title: "Garden Pool",
-    caption:
-      "Swim among the palms between river moments—an easy pause steps from your room.",
-  },
-  {
     src: "/images/hero-img-1.jpg",
     alt: "Villa grounds and tropical surrounds",
     title: "Villa Grounds",
@@ -191,7 +184,7 @@ export default function RoomsPage() {
               pool or a boat safari.
             </p>
             <Link
-              href="/booking"
+              href="/contact"
               className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-[#e5d3b3] px-7 py-3.5 font-[family-name:var(--font-jost)] text-[11px] font-medium uppercase tracking-[0.2em] text-[#2a241c] shadow-sm transition hover:bg-[#efe4d0]"
             >
               Reserve a Stay
@@ -369,7 +362,7 @@ export default function RoomsPage() {
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
-                href="/booking"
+                href="/contact"
                 className="inline-flex items-center justify-center rounded-full bg-[#e5d3b3] px-7 py-3.5 font-[family-name:var(--font-jost)] text-[11px] font-medium uppercase tracking-[0.2em] text-[#2a241c] transition hover:bg-[#efe4d0]"
               >
                 Reserve a Stay

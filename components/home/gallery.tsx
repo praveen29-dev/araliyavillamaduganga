@@ -2,12 +2,12 @@ import Image from "next/image";
 import { SectionCta } from "@/components/section-cta";
 
 const photos = [
-  { alt: "Villa rooms and accommodation", position: "object-[20%_30%]", span: "md:col-span-2 md:row-span-2" },
-  { alt: "Property grounds and pool", position: "object-[60%_40%]", span: "" },
-  { alt: "Dining at Araliya Villa", position: "object-[40%_70%]", span: "" },
-  { alt: "Weddings and event spaces", position: "object-[80%_50%]", span: "md:col-span-2" },
-  { alt: "Madu Ganga boat safari scenery", position: "object-[30%_60%]", span: "" },
-  { alt: "Guest experience at the villa", position: "object-[50%_20%]", span: "" },
+  { src: "/images/room-1.jpg", alt: "Villa rooms and accommodation", position: "object-[20%_30%]", span: "md:col-span-2 md:row-span-2" },
+  { src: "/images/hero-img-1.jpg", alt: "Property grounds and river setting", position: "object-[60%_40%]", span: "" },
+  { src: "/images/hero-image-2.jpg", alt: "Dining at Araliya Villa", position: "object-[40%_70%]", span: "" },
+  { src: "/images/wedding-img.jpg", alt: "Weddings and event spaces", position: "object-[80%_50%]", span: "md:col-span-2" },
+  { src: "/images/hero-2.jpeg", alt: "Madu Ganga boat safari scenery", position: "object-[30%_60%]", span: "" },
+  { src: "/images/hero-img-3.jpg", alt: "Guest experience at the villa", position: "object-[50%_20%]", span: "" },
 ];
 
 export function GallerySection() {
@@ -42,7 +42,7 @@ export function GallerySection() {
               className={`relative overflow-hidden ${photo.span}`}
             >
               <Image
-                src="/images/hero-pool.jpg"
+                src={photo.src}
                 alt={photo.alt}
                 fill
                 className={`object-cover transition duration-700 hover:scale-105 ${photo.position}`}

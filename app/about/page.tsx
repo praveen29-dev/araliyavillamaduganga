@@ -276,7 +276,7 @@ export default function AboutPage() {
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
-                href="/booking"
+                href="/contact"
                 className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 font-[family-name:var(--font-jost)] text-[12px] font-medium tracking-wide text-[#0f1c1a] transition hover:bg-white/90"
               >
                 Reserve a Stay

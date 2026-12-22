@@ -5,8 +5,6 @@ export const navLinks = [
   { href: "/boat-safari", label: "Boat Safari" },
   { href: "/weddings", label: "Weddings & Events" },
   { href: "/restaurant", label: "Restaurant" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/booking", label: "Booking" },
   { href: "/contact", label: "Contact Us" },
 ] as const;
 

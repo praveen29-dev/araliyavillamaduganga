@@ -89,30 +89,6 @@ const details = [
   "Restaurant, pool, and guest rooms on site",
 ] as const;
 
-const stories = [
-  {
-    name: "Priya & Amal",
-    role: "Wedding guests",
-    title: "Garden Reception",
-    quote:
-      "Araliya Villa made our celebration feel effortless. The halls, riverside setting, and warm team turned our day into something we will always remember.",
-  },
-  {
-    name: "Nadeesha F.",
-    role: "Corporate host",
-    title: "Company Function",
-    quote:
-      "Our corporate gathering ran smoothly from start to finish. The venue felt professional yet welcoming, with space that suited every part of the day.",
-  },
-  {
-    name: "James R.",
-    role: "Family celebration",
-    title: "Anniversary Lunch",
-    quote:
-      "A beautiful place for family milestones. Quiet grounds, thoughtful hospitality, and a setting that made everyone feel at ease.",
-  },
-] as const;
-
 export default function WeddingsPage() {
   const eventsWhatsApp = whatsappUrl(
     "Hello Araliya Villa, I would like to inquire about weddings and events.",
@@ -314,40 +290,6 @@ export default function WeddingsPage() {
                   </p>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[#f7f7f5] text-[#0f1c1a]">
-        <div className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="font-[family-name:var(--font-jost)] text-[11px] font-medium uppercase tracking-[0.32em] text-[#0f1c1a]/45">
-              Guest voices
-            </p>
-            <h2 className="mt-4 font-[family-name:var(--font-script)] text-[clamp(2.1rem,4vw,3.1rem)] font-semibold leading-[1.15] tracking-tight">
-              Stories from celebrations here
-            </h2>
-          </div>
-
-          <div className="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
-            {stories.map((story) => (
-              <blockquote key={story.name} className="flex flex-col">
-                <p className="font-[family-name:var(--font-jost)] text-[11px] font-medium uppercase tracking-[0.18em] text-[#c4a574]">
-                  {story.title}
-                </p>
-                <p className="mt-4 flex-1 font-[family-name:var(--font-jost)] text-sm font-light leading-relaxed tracking-wide text-[#0f1c1a]/75 md:text-base">
-                  “{story.quote}”
-                </p>
-                <footer className="mt-8 border-t border-[#0f1c1a]/10 pt-5">
-                  <cite className="not-italic font-[family-name:var(--font-jost)] text-[12px] font-medium uppercase tracking-[0.18em] text-[#0f1c1a]">
-                    {story.name}
-                  </cite>
-                  <p className="mt-1 font-[family-name:var(--font-jost)] text-xs font-light tracking-wide text-[#0f1c1a]/45">
-                    {story.role}
-                  </p>
-                </footer>
-              </blockquote>
             ))}
           </div>
         </div>

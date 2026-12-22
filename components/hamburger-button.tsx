@@ -25,7 +25,7 @@ export function HamburgerButton({
       aria-label={open ? "Close menu" : "Open menu"}
       aria-expanded={open}
       aria-controls={controls}
-      className={`relative flex h-11 w-11 items-center justify-center rounded-full transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c4a574] ${className}`}
+      className={`flex h-11 w-11 items-center justify-center rounded-full transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c4a574] ${className}`}
     >
       <span className="relative block h-[16px] w-[24px]" aria-hidden>
         <span

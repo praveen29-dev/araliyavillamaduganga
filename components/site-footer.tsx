@@ -4,7 +4,7 @@ import { navLinks } from "@/lib/nav";
 import { whatsappUrl } from "@/lib/contact";
 
 const exploreLinks = navLinks.filter((link) =>
-  ["/", "/about", "/rooms", "/gallery", "/booking"].includes(link.href),
+  ["/", "/about", "/rooms"].includes(link.href),
 );
 
 const experienceLinks = navLinks.filter((link) =>
@@ -80,7 +80,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/booking"
+                  href="/contact"
                   className="transition hover:text-[#e5d3b3]"
                 >
                   Reserve a Stay

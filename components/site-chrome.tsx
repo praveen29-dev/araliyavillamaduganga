@@ -3,9 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AuthNavButton } from "@/components/auth-nav-button";
 import { HamburgerButton } from "@/components/hamburger-button";
+import { MobileMenu } from "@/components/mobile-menu";
 import { SiteFooter } from "@/components/site-footer";
 import { navLinks } from "@/lib/nav";
 
@@ -13,6 +14,17 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+
+  useEffect(() => {
+    const onResize = () => {
+      if (window.matchMedia("(min-width: 1024px)").matches) {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   if (isHome) {
     return <>{children}</>;
@@ -22,7 +34,9 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     pathname === "/about" ||
     pathname === "/rooms" ||
     pathname === "/boat-safari" ||
-    pathname === "/weddings";
+    pathname === "/weddings" ||
+    pathname === "/restaurant" ||
+    pathname === "/contact";
 
   if (usesOverlayNav) {
     return (
@@ -75,35 +89,18 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
           <HamburgerButton
             open={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
-            controls="site-mobile-menu"
+            controls="mobile-menu"
             className="-mr-2 text-zinc-800 hover:bg-zinc-100 lg:hidden"
           />
         </div>
-
-        {menuOpen && (
-          <nav
-            id="site-mobile-menu"
-            className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-zinc-200 bg-white px-4 py-4 lg:hidden"
-          >
-            <ul className="flex flex-col gap-3">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="block text-sm font-medium uppercase tracking-[0.12em] text-zinc-700 hover:text-zinc-900"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-              <li className="pt-1">
-                <AuthNavButton />
-              </li>
-            </ul>
-          </nav>
-        )}
       </header>
+
+      <MobileMenu
+        open={menuOpen}
+        onClose={closeMenu}
+        extra={<AuthNavButton />}
+        hideFrom="lg"
+      />
 
       <main className="flex-1">{children}</main>
 
