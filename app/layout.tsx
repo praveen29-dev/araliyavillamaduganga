@@ -7,6 +7,7 @@ import "@fontsource-variable/figtree/index.css";
 import "@fontsource-variable/figtree/wght-italic.css";
 import { Toaster } from "@/components/toaster";
 import { SiteChrome } from "@/components/site-chrome";
+import { WhatsAppFloatButton } from "@/components/whatsapp-float-button";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="antialiased">
         <SiteChrome>{children}</SiteChrome>
+        <WhatsAppFloatButton />
         <Toaster />
       </body>
     </html>
